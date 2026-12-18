@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tienda de jerseys y calzado</title>
+<meta name="claude:search" content="Tienda en línea de jerseys de futbol y calzado deportivo con precios en pesos mexicanos, marca, modelo y disponibilidad. Se eligen productos y tallas, se agregan a un carrito y el pedido se envía por WhatsApp ya escrito. Diseño deportivo en negro, blanco y rojo con ilustraciones de playeras y tenis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111114,#f3f3f3);--soft:light-dark(#f2f2f0,#1a1a1d);--line:light-dark(#dedede,#2d2d31);--mute:light-dark(#5b5b60,#a6a6ad);--red:#e4002b;--dark:#111114;--wa:#1fa855}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;line-height:1.05;margin:0}
+img,svg{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:20;background:var(--dark);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-family:Oswald,sans-serif;font-weight:700;font-size:24px;letter-spacing:.5px;margin-right:auto;color:#fff;text-decoration:none}
+.logo b{color:var(--red)}
+nav a.lnk{color:#ddd;text-decoration:none;padding:10px 4px}
+nav a.lnk:hover{color:#fff}
+.cartbtn{background:var(--red);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;display:flex;gap:8px;align-items:center}
+.cartbtn span{background:#fff;color:var(--red);border-radius:999px;padding:0 8px;font-size:14px}
+.hero{background:var(--red);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);text-transform:none}
+.hero p{font-size:18px;max-width:34em}
+.hero .art{position:relative}
+.cta{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--dark);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;min-height:44px;margin-top:8px}
+@media(max-width:720px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.bar h2{font-size:clamp(30px,4vw,44px)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:8px 18px;min-height:44px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#search{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;width:min(260px,100%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--soft);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card .pic{background:var(--bg);border-radius:12px;aspect-ratio:1/1;display:grid;place-items:center;padding:12px;position:relative}
+.tag.out{background:#e4002b}.meta{font-size:14px;color:var(--mute);margin-top:-4px}.sizes button:disabled{opacity:.4;cursor:not-allowed}
+.tag{position:absolute;top:10px;left:10px;background:var(--dark);color:#fff;font-size:13px;padding:2px 10px;border-radius:999px}
+.card h3{font-size:21px;font-weight:500}
+.price{font-weight:700;font-size:19px}
+.price s{color:var(--mute);font-weight:400;font-size:15px;margin-left:6px}
+.sizes{display:flex;flex-wrap:wrap;gap:6px}
+.sizes button{min-width:44px;min-height:40px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font-size:14px;font-weight:600}
+.sizes button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.add{margin-top:auto;background:var(--ink);color:var(--bg);border:0;border-radius:12px;min-height:46px;font-weight:700}
+.add:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:13px;color:var(--mute);min-height:1.2em}
+.how{background:var(--dark);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:22px}
+.steps div{border-top:3px solid var(--red);padding-top:12px}
+.steps h3{font-size:24px;font-weight:500;margin-bottom:6px}
+.steps p{margin:0;color:#ccc}
+footer{background:var(--dark);color:#bbb;border-top:1px solid #2a2a2e;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:#fff}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open{display:block}
+.shade{position:absolute;inset:0;background:#0008}
+.panel{position:absolute;top:0;right:0;height:100%;width:min(440px,100%);background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+.phead{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.phead h2{font-size:28px}
+.x{background:none;border:0;color:var(--ink);font-size:28px;min-width:44px;min-height:44px}
+.pbody{flex:1;overflow:auto;padding:12px 18px}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item .th{background:var(--soft);border-radius:10px;padding:4px}
+.item small{color:var(--mute);display:block}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.rm{background:none;border:0;color:var(--red);font-size:14px;padding:4px 0;text-decoration:underline}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+form label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+form input,form select,form textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink)}
+.pfoot{padding:14px 18px;border-top:1px solid var(--line)}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:20px;margin-bottom:10px}
+.wa{display:flex;justify-content:center;align-items:center;gap:10px;background:var(--wa);color:#fff;border-radius:12px;min-height:52px;font-weight:700;text-decoration:none;font-size:17px}
+.wa[aria-disabled=true]{opacity:.45;pointer-events:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 18px;border-radius:999px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">LA <b>TRIBUNA</b></a>
+  <a class="lnk" href="#catalogo">Catálogo</a>
+  <a class="lnk" href="#como">Cómo comprar</a>
+  <button class="cartbtn" id="openCart" aria-label="Abrir carrito">Carrito <span id="count">0</span></button>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div>
+    <h1>Jerseys de tu equipo y tenis para la calle</h1>
+    <p>Elige tu talla, arma tu pedido y confírmalo por WhatsApp en un mensaje. Envíos a todo México.</p>
+    <a class="cta" href="#catalogo">Ver catálogo</a>
+  </div>
+  <div class="art" id="heroArt"></div>
+</div></header>
+
+<main class="band" id="catalogo"><div class="wrap">
+  <div class="bar">
+    <h2>Catálogo</h2>
+    <div class="tabs" role="group" aria-label="Filtrar por categoría">
+      <button data-f="todo" aria-pressed="true">Todo</button>
+      <button data-f="jersey" aria-pressed="false">Jerseys</button>
+      <button data-f="calzado" aria-pressed="false">Calzado</button>
+    </div>
+    <input id="search" type="search" placeholder="Buscar producto" aria-label="Buscar producto">
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Productos, marcas y precios de ejemplo, tomados de la hoja de productos. Los agotados se muestran al final y no se pueden pedir.</p>
+</div></main>
+
+<section class="how band" id="como"><div class="wrap">
+  <h2 style="font-size:clamp(30px,4vw,44px)">Cómo comprar</h2>
+  <div class="steps">
+    <div><h3>Elige</h3><p>Escoge el producto y tu talla, y agrégalo al carrito.</p></div>
+    <div><h3>Revisa</h3><p>Ajusta cantidades y escribe tu nombre y forma de entrega.</p></div>
+    <div><h3>Envía por WhatsApp</h3><p>Se abre WhatsApp con tu pedido ya escrito. Solo presiona enviar.</p></div>
+    <div><h3>Confirmamos</h3><p>Te respondemos con disponibilidad, total con envío y forma de pago.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><strong style="color:#fff;font-family:Oswald,sans-serif;font-size:20px">LA TRIBUNA</strong><br>Jerseys y calzado</div>
+  <div>WhatsApp: <a href="https://wa.me/524493433682">449 343 3682</a></div>
+</div></footer>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="shade" id="shade"></div>
+  <aside class="panel" role="dialog" aria-label="Carrito">
+    <div class="phead"><h2>Tu pedido</h2><button class="x" id="closeCart" aria-label="Cerrar">×</button></div>
+    <div class="pbody">
+      <div id="items"></div>
+      <form id="form">
+        <label for="name">Tu nombre</label>
+        <input id="name" autocomplete="name" placeholder="Nombre y apellido">
+        <label for="deliv">Entrega</label>
+        <select id="deliv">
+          <option>Envío a domicilio</option>
+          <option>Recoger en punto de entrega</option>
+        </select>
+        <label for="city">Ciudad o colonia</label>
+        <input id="city" placeholder="Ej. Aguascalientes, Centro">
+        <label for="notes">Comentarios (opcional)</label>
+        <textarea id="notes" rows="2" placeholder="Nombre y número en el jersey, color, etc."></textarea>
+      </form>
+    </div>
+    <div class="pfoot">
+      <div class="total"><span>Total</span><span id="total">$0</span></div>
+      <a class="wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/524493433682" aria-disabled="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5z"/></svg>
+        Enviar pedido por WhatsApp
+      </a>
+      <p class="hint" id="waHint" style="text-align:center;margin:8px 0 0">Agrega productos para enviar tu pedido.</p>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const PHONE='524493433682';
+const jersey=(a,b,p,n)=>{
+  const pat={
+    rayas:`<g clip-path="url(#c${n})">${[0,1,2,3,4].map(i=>`<rect x="${52+i*22}" y="20" width="11" height="170" fill="${b}"/>`).join('')}</g>`,
+    banda:`<g clip-path="url(#c${n})"><path d="M40 60 L160 150 L160 175 L40 85Z" fill="${b}"/></g>`,
+    mitad:`<g clip-path="url(#c${n})"><rect x="100" y="20" width="80" height="170" fill="${b}"/></g>`,
+    liso:'',
+    pecho:`<g clip-path="url(#c${n})"><rect x="20" y="70" width="160" height="22" fill="${b}"/></g>`
+  }[p];
+  const body='M70 22 Q100 40 130 22 L172 40 L194 88 L160 102 L156 84 L156 186 L44 186 L44 84 L40 102 L6 88 L28 40Z';
+  return `<svg viewBox="0 0 200 200" width="100%" aria-hidden="true"><defs><clipPath id="c${n}"><path d="${body}"/></clipPath></defs>
+  <ellipse cx="100" cy="192" rx="62" ry="5" fill="#0002"/>
+  <path d="${body}" fill="${a}"/>${pat}
+  <path d="M156 84 L156 186 L144 186 L144 70Z" fill="#0001"/>
+  <path d="M70 22 Q100 40 130 22 Q100 52 70 22Z" fill="${b}"/>
+  <text x="100" y="150" text-anchor="middle" font-family="Oswald,Impact,sans-serif" font-size="44" font-weight="700" fill="${p==='liso'||p==='pecho'?b:'#fff'}" stroke="#0003" stroke-width="1">${n}</text></svg>`;
+};
+const shoe=(a,b,s)=>`<svg viewBox="0 0 220 140" width="100%" aria-hidden="true">
+  <ellipse cx="112" cy="122" rx="96" ry="6" fill="#0002"/>
+  <path d="M14 100 Q12 70 40 66 L78 58 Q96 30 120 34 L136 36 Q140 60 168 70 Q206 78 208 100 L208 112 L14 112Z" fill="${a}"/>
+  <path d="M120 34 L136 36 Q140 60 168 70 L150 74 Q122 64 120 34Z" fill="#0002"/>
+  <path d="M60 88 Q110 60 170 86" stroke="${b}" stroke-width="9" fill="none" stroke-linecap="round"/>
+  ${[0,1,2].map(i=>`<line x1="${92+i*10}" y1="${50+i*4}" x2="${104+i*10}" y2="${56+i*4}" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`).join('')}
+  <path d="M10 104 L210 104 L210 116 Q110 124 10 116Z" fill="${s}"/>
+  <path d="M10 104 L210 104 L210 108 L10 108Z" fill="#0001"/></svg>`;
+
+// Catálogo: misma estructura que la hoja "Productos" de Google Sheets.
+// Para leer la hoja en vivo (sitio publicado fuera de claude.ai), pon aquí la liga CSV de Archivo > Compartir > Publicar en la Web.
+const SHEET_CSV_URL='https://docs.google.com/spreadsheets/d/1B6gJsgzOagSSpt8laNAAKxqVCMgBZPtbxUKseDC66pA/gviz/tq?tqx=out:csv&sheet=Productos';
+const CSV_LOCAL=`ID,Categoría,Producto,Marca,Modelo,Tallas,Precio,Precio anterior,Disponible,Etiqueta,Foto (URL)
+J1,Jersey,Jersey Local Rojo,Tribuna,Local 2026,"CH, M, G, XG",899,1099,Sí,Nuevo,
+J2,Jersey,Jersey Visitante Blanco,Tribuna,Visita 2026,"CH, M, G, XG",849,,Sí,,
+J3,Jersey,Jersey Azul Marino,Andes Sport,Clásico,"CH, M, G, XG",799,,Sí,,
+J4,Jersey,Jersey Verde Clásico,Andes Sport,Retro 98,"M, G, XG",899,,No,,
+J5,Jersey,Jersey Negro Edición,Tribuna,Edición especial,"CH, M, G",999,,Sí,Edición limitada,
+J6,Jersey,Jersey Portero Naranja,Kora,Portero,"M, G, XG",749,,Sí,,
+J7,Jersey,Jersey Niño Amarillo,Kora,Infantil,"6, 8, 10, 12, 14",549,,Sí,,
+J8,Jersey,Jersey Retro Celeste,Andes Sport,Retro 86,"CH, M, G, XG",949,,No,,
+C1,Calzado,Tenis Urbano Blanco,Kora,Street One,"24, 25, 26, 27, 28, 29",1299,,Sí,Más vendido,
+C2,Calzado,Tenis Running Negro,Andes Sport,Run 3,"25, 26, 27, 28, 29",1499,,Sí,,
+C3,Calzado,Tachos Futbol Rojo,Tribuna,Cancha FG,"24, 25, 26, 27, 28",1199,1399,Sí,,
+C4,Calzado,Tenis Casual Arena,Kora,Casual,"24, 25, 26, 27, 28, 29",1099,,Sí,,
+C5,Calzado,Tenis Futsal Azul,Tribuna,Sala IC,"24, 25, 26, 27, 28",999,,No,,
+C6,Calzado,Tenis Bota Gris,Andes Sport,Bota Alta,"26, 27, 28, 29, 30",1399,,Sí,,`;
+const ART={
+ J1:jersey('#d31b2c','#ffffff','rayas',10),J2:jersey('#f4f4f4','#1d3d8f','banda',7),J3:jersey('#13295e','#f2c230','pecho',9),
+ J4:jersey('#127a3e','#ffffff','mitad',8),J5:jersey('#16161a','#e4002b','rayas',23),J6:jersey('#f2711c','#16161a','liso',1),
+ J7:jersey('#f5c518','#1b4fa8','pecho',11),J8:jersey('#79b8e6','#ffffff','rayas',5),
+ C1:shoe('#f3f3f3','#e4002b','#d9d9d9'),C2:shoe('#1c1c20','#33c3f0','#f3f3f3'),C3:shoe('#d31b2c','#16161a','#16161a'),
+ C4:shoe('#cdb994','#6b4f2a','#f1ece2'),C5:shoe('#1b4fa8','#f5c518','#e9e2c9'),C6:shoe('#6d6f75','#e4002b','#1c1c20')
+};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseCSV(t){
+  const rows=[];let r=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==','){r.push(f);f=''}
+    else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}
+  if(f||r.length){r.push(f);rows.push(r)}
+  return rows.filter(x=>x.some(v=>v.trim()));
+}
+const num=v=>+String(v||'').replace(/[^0-9.]/g,'')||0;
+let n=0;
+function toProducts(t){
+  const [h,...rows]=parseCSV(t);const ix=k=>h.findIndex(x=>x.trim().toLowerCase().startsWith(k));
+  const c={id:ix('id'),cat:ix('categor'),name:ix('producto'),brand:ix('marca'),model:ix('modelo'),sizes:ix('talla'),price:ix('precio'),old:ix('precio ant'),av:ix('disponib'),tag:ix('etiqueta'),foto:ix('foto')};
+  return rows.map(r=>{const g=k=>c[k]<0?'':(r[c[k]]||'').trim();const id=g('id')||('P'+(++n));const cat=/calz|teni|zapa/i.test(g('cat'))?'calzado':'jersey';const foto=g('foto');
+    return{id,cat,name:g('name'),brand:g('brand'),model:g('model'),price:num(g('price')),old:num(g('old')),tag:g('tag'),
+      avail:!/^no/i.test(g('av')),sizes:g('sizes').split(/[,/]/).map(s=>s.trim()).filter(Boolean),
+      art:/^https:\/\//.test(foto)?`<img src="${esc(foto)}" alt="" style="width:100%;height:100%;object-fit:contain">`:(ART[id.toUpperCase()]||(cat==='calzado'?shoe('#888','#e4002b','#eee'):jersey('#888','#fff','liso',++n+50)))}
+  }).filter(p=>p.name&&p.price);
+}
+let P=toProducts(CSV_LOCAL);
+const $=s=>document.querySelector(s);
+const money=n=>'$'+n.toLocaleString('es-MX')+' MXN';
+let filter='todo',q='',sel={},cart=[];
+try{cart=JSON.parse(localStorage.getItem('cart_tribuna')||'[]').filter(i=>P.some(p=>p.id===i.id&&p.avail))}catch(e){cart=[]}
+const save=()=>{try{localStorage.setItem('cart_tribuna',JSON.stringify(cart))}catch(e){}};
+
+$('#heroArt').innerHTML=`<div style="display:grid;grid-template-columns:1.1fr 1fr;align-items:end;gap:8px">
+  <div>${jersey('#ffffff','#16161a','rayas',10).replace('id="c10"','id="h10"').replace('url(#c10)','url(#h10)')}</div>
+  <div style="transform:rotate(-8deg)">${shoe('#16161a','#ffffff','#f3f3f3')}</div></div>`;
+
+function renderGrid(){
+  const list=P.filter(p=>(filter==='todo'||p.cat===filter)&&[p.name,p.brand,p.model].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.avail-a.avail);
+  $('#grid').innerHTML=list.length?list.map(p=>`<article class="card">
+    <div class="pic">${!p.avail?'<span class="tag out">Agotado</span>':p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}${p.art}</div>
+    <h3>${esc(p.name)}</h3>
+    <div class="meta">${esc([p.brand,p.model].filter(Boolean).join(' · '))}</div>
+    <div class="price">${money(p.price)}${p.old?`<s>${money(p.old)}</s>`:''}</div>
+    <div class="sizes" role="group" aria-label="Talla">${p.sizes.map(s=>`<button data-p="${esc(p.id)}" data-s="${esc(s)}" aria-pressed="${sel[p.id]===s}" ${p.avail?'':'disabled'}>${esc(s)}</button>`).join('')}</div>
+    <div class="hint">${p.cat==='calzado'?'Talla mexicana (cm)':'Tallas de adulto CH a XG'}</div>
+    <button class="add" data-add="${esc(p.id)}" ${sel[p.id]&&p.avail?'':'disabled'}>${!p.avail?'Sin disponibilidad':sel[p.id]?'Agregar talla '+esc(sel[p.id]):'Elige una talla'}</button>
+  </article>`).join(''):'<p class="empty">No encontramos productos con esa búsqueda.</p>';
+}
+function msg(){
+  const name=$('#name').value.trim(),city=$('#city').value.trim(),notes=$('#notes').value.trim();
+  const lines=cart.map(i=>{const p=P.find(x=>x.id===i.id);return `• ${i.q} x ${p.name}${p.brand?' '+p.brand:''}${p.model?' '+p.model:''} (talla ${i.s}) = ${money(p.price*i.q)}`});
+  return ['Hola, quiero hacer este pedido:','',...lines,'',`Total: ${money(totalAmt())}`,'',
+    `Nombre: ${name||'(sin nombre)'}`,`Entrega: ${$('#deliv').value}`,city?`Ciudad/colonia: ${city}`:'',notes?`Comentarios: ${notes}`:'']
+    .filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n');
+}
+const totalAmt=()=>cart.reduce((t,i)=>t+P.find(p=>p.id===i.id).price*i.q,0);
+function renderCart(){
+  const n=cart.reduce((t,i)=>t+i.q,0);
+  $('#count').textContent=n;
+  $('#items').innerHTML=cart.length?cart.map((i,k)=>{const p=P.find(x=>x.id===i.id);return `<div class="item">
+    <div class="th">${p.art.replace(/id="c(\d+)"/,'id="t$1"').replace(/url\(#c(\d+)\)/g,'url(#t$1)')}</div>
+    <div><strong>${esc(p.name)}</strong><small>Talla ${esc(i.s)} · ${money(p.price)}</small><button class="rm" data-rm="${k}">Quitar</button></div>
+    <div class="qty"><button data-d="${k}" aria-label="Menos">−</button><span>${i.q}</span><button data-i="${k}" aria-label="Más">+</button></div>
+  </div>`}).join(''):'<p class="empty">Tu carrito está vacío.</p>';
+  $('#total').textContent=money(totalAmt());
+  const wa=$('#wa');
+  wa.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(msg())}`;
+  wa.setAttribute('aria-disabled',cart.length?'false':'true');
+  $('#waHint').textContent=cart.length?'Se abrirá WhatsApp con tu pedido escrito.':'Agrega productos para enviar tu pedido.';
+}
+let tt;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
+function open(o){$('#drawer').classList.toggle('open',o);$('#drawer').setAttribute('aria-hidden',!o);if(o)$('#closeCart').focus()}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.f){filter=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid()}
+  else if(b.dataset.s){sel[b.dataset.p]=b.dataset.s;renderGrid()}
+  else if(b.dataset.add){const id=b.dataset.add,s=sel[id],f=cart.find(i=>i.id===id&&i.s===s);f?f.q++:cart.push({id,s,q:1});save();renderCart();toast('Agregado al carrito')}
+  else if(b.dataset.rm){cart.splice(+b.dataset.rm,1);save();renderCart()}
+  else if(b.dataset.i){cart[+b.dataset.i].q++;save();renderCart()}
+  else if(b.dataset.d){const k=+b.dataset.d;if(--cart[k].q<1)cart.splice(k,1);save();renderCart()}
+});
+$('#openCart').addEventListener('click',()=>open(true));
+$('#closeCart').addEventListener('click',()=>open(false));
+$('#shade').addEventListener('click',()=>open(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+$('#search').addEventListener('input',e=>{q=e.target.value.toLowerCase().trim();renderGrid()});
+$('#form').addEventListener('input',renderCart);
+$('#form').addEventListener('change',renderCart);
+$('#form').addEventListener('submit',e=>e.preventDefault());
+renderGrid();renderCart();
+if(SHEET_CSV_URL)fetch(SHEET_CSV_URL).then(r=>r.text()).then(t=>{const L=toProducts(t);if(L.length){P=L;cart=cart.filter(i=>P.some(p=>p.id===i.id&&p.avail));renderGrid();renderCart()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>
